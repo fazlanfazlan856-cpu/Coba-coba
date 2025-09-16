@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthyMe - Platform Gaya Hidup Sehat untuk Remaja</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variabel Warna */
+        :root {
+            --primary: #4CAF50;
+            --secondary: #2196F3;
+            --accent: #FF9800;
+            --light: #F5F5F5;
+            --dark: #333;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 20px 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%234CAF50" opacity="0.2" width="20" height="20"/></svg>') var(--white);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+            font-size: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        /* Dashboard Preview */
+        .dashboard-preview {
+            padding: 60px 0;
+            background-color: var(--white);
+        }
+
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .dashboard-image {
+            width: 100%;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .feature-card, .testimonial-card {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>HealthyMe</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#beranda">Beranda</a></li>
+                        <li><a href="#fitur">Fitur</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#testimoni">Testimoni</a></li>
+                        <li><a href="#download">Download</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="beranda">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Jaga Gaya Hidup Sehat Meski Sibuk Belajar</h2>
+                <p>HealthyMe membantumu mengatur waktu minum air, tidur, olahraga, dan belajar dengan sistem pengingat yang mudah dan menyenangkan!</p>
+                <a href="#download" class="cta-button">Mulai Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="fitur">
+        <div class="container">
+            <h2 class="section-title">Fitur Unggulan</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-bell feature-icon"></i>
+                    <h3>Pengingat Harian</h3>
+                    <p>Notifikasi untuk minum air, tidur tepat waktu, olahraga ringan, dan istirahat dari belajar.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-chart-line feature-icon"></i>
+                    <h3>Statistik Kesehatan</h3>
+                    <p>Pantau perkembangan kebiasaan sehatmu dengan grafik yang informatif dan mudah dipahami.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-quote-left feature-icon"></i>
+                    <h3>Quotes Motivasi</h3>
+                    <p>Dapatkan kutipan motivasi hidup sehat setiap hari untuk tetap semangat menjalani aktivitas.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-trophy feature-icon"></i>
+                    <h3>Tantangan Mingguan</h3>
+                    <p>Ikuti challenge seru seperti "7 Hari Minum 8 Gelas Air" atau "Olahraga 15 Menit Setiap Pagi".</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock feature-icon"></i>
+                    <h3>Mode Belajar + Sehat</h3>
+                    <p>Timer belajar (Pomodoro) dengan jeda istirahat untuk minum atau stretching.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mobile-alt feature-icon"></i>
+                    <h3>Responsif & User-Friendly</h3>
+                    <p>Desain yang mudah digunakan baik melalui smartphone maupun laptop.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="dashboard-preview" id="dashboard">
+        <div class="container">
+            <h2 class="section-title">Dashboard HealthyMe</h2>
+            <div class="dashboard-content">
+                <p>Dashboard yang dirancang khusus untuk memudahkan remaja mengatur dan memantau gaya hidup sehat sehari-hari.</p>
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='400' viewBox='0 0 800 400'><rect fill='%234CAF50' opacity='0.1' width='800' height='400'/><rect fill='%23FFFFFF' x='50' y='50' width='700' height='300' rx='10'/><circle fill='%234CAF50' opacity='0.3' cx='200' cy='150' r='60'/><circle fill='%232196F3' opacity='0.3' cx='400' cy='150' r='60'/><circle fill='%23FF9800' opacity='0.3' cx='600' cy='150' r='60'/><rect fill='%234CAF50' opacity='0.5' x='100' y='250' width='600' height='20' rx='10'/><rect fill='%232196F3' opacity='0.5' x='100' y='280' width='500' height='20' rx='10'/><rect fill='%23FF9800' opacity='0.5' x='100' y='310' width='400' height='20' rx='10'/></svg>" alt="Dashboard Preview" class="dashboard-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimoni">
+        <div class="container">
+            <h2 class="section-title">Apa Kata Mereka?</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Sejak pakai HealthyMe, aku jadi lebih disiplin minum air dan tidur tepat waktu. Nilai ujian juga ikut membaik!"</p>
+                    <p class="testimonial-author">- Rina, Siswa SMA</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Aplikasi ini bantu banget buat aku yang suka lupa olahraga karena sibuk kerja kelompok. Fitur tantangannya seru!"</p>
+                    <p class="testimonial-author">- Andi, Siswa SMK</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Mode Pomodoro-nya sangat membantu mengatur waktu belajar. Istirahatnya pas untuk stretching dan minum."</p>
+                    <p class="testimonial-author">- Sari, Mahasiswa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="download">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h1>HealthyMe</h1>
+                </div>
+                <p>Tingkatkan produktivitas belajar dengan menjaga gaya hidup sehat!</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p>Download Aplikasi HealthyMe Sekarang</p>
+                <a href="#" class="cta-button">Download</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
